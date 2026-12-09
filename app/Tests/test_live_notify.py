@@ -66,6 +66,8 @@ with tempfile.TemporaryDirectory(prefix="elaina-el002-ipc-") as temporary:
 
     try:
         if not args.external:
+            assert send(event())["result"] == "unacknowledged"
+            print("PASS actual IPC: a completion without a receiver succeeds and still forwards the original payload")
             process = subprocess.Popen([str(binary), "--start-paused"], env=environment,
                                        stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
         initial = control("state")
@@ -126,6 +128,7 @@ with tempfile.TemporaryDirectory(prefix="elaina-el002-ipc-") as temporary:
         if not args.external:
             control("quit")
             process.wait(timeout=5)
+            assert send(event())["result"] == "unacknowledged"
             process = subprocess.Popen([str(binary), "--start-paused"], env=environment,
                                        stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
             restarted = control("state")

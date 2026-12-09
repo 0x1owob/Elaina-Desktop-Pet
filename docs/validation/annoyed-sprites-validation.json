@@ -1,0 +1,24 @@
+{
+  "version": "2.2.3",
+  "build": 14,
+  "annoyed_frames": 2,
+  "canvas": [
+    1016,
+    1547
+  ],
+  "shared_anchor": [
+    505.5,
+    1500
+  ],
+  "display_scale": 0.07018716577540107,
+  "duration_ms_per_frame": 220,
+  "asset_self_test_pass_lines": 17,
+  "compiled_code_reused": true,
+  "signature": "ad hoc; strict deep verification passed",
+  "architectures": [
+    "x86_64",
+    "arm64"
+  ],
+  "runtime_annoyed_visual_check": "pending",
+  "CPU_testing": "not performed"
+}

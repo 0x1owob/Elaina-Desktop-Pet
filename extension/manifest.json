@@ -1,0 +1,16 @@
+{
+  "manifest_version": 3,
+  "name": "Elaina Desktop Pet",
+  "version": "0.1.0",
+  "minimum_chrome_version": "102",
+  "description": "為 Chrome 打造的伊蕾娜像素寵物",
+  "permissions": ["activeTab", "scripting", "storage"],
+  "background": { "service_worker": "worker.js" },
+  "action": { "default_title": "Elaina Desktop Pet", "default_popup": "popup.html" },
+  "icons": { "32": "icons/icon-32.png", "128": "icons/icon-128.png" },
+  "web_accessible_resources": [{
+    "resources": ["assets/*.png", "assets/*.json", "assets/Fonts/*"],
+    "matches": ["http://*/*", "https://*/*"]
+  }],
+  "content_security_policy": { "extension_pages": "script-src 'self'; object-src 'none'" }
+}

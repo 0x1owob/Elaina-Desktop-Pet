@@ -23,7 +23,7 @@
 
 ## 請她來歇歇腳
 
-從 [版本發佈頁](https://github.com/0x1owob/Elaina-Desktop-Pet/releases/latest) 下載 macOS 版本。需要 **macOS 12 或以上**，支援 Apple Silicon 與 Intel。
+從 [版本發佈頁](https://github.com/0x1owob/Elaina-Desktop-Pet/releases/latest) 下載 macOS 安裝包 **2.2.1**。需要 **macOS 12 或以上**，支援 Apple Silicon 與 Intel。最新原始碼是 **2.2.4**，可依 [建置說明](app/README.md#建置) 自行建置。
 
 1. 下載 ZIP 並解壓縮。
 2. 將 `Elaina.app` 放入「應用程式」資料夾後開啟。
@@ -33,6 +33,10 @@
 
 更多操作方式與台詞編輯說明，請見 [使用指南](app/README.md)。
 
+
+## 在網頁上相遇
+
+也可以在 Chrome 邀請她來歇腳。[Chrome 測試版](extension/README.md)可從原始碼載入，由你選擇在哪些頁面讓她出現。
 
 ## 旅途仍在繼續
 

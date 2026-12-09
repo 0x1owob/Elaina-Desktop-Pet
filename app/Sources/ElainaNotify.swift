@@ -2,7 +2,6 @@ import Foundation
 
 struct BridgeConfiguration: Codable {
     var originalNotify: [String]
-    var appPath: String
     var statusPath: String?
 }
 
@@ -29,7 +28,7 @@ struct ElainaNotify {
         catch { fputs("Elaina: could not start notification command\n", stderr); return nil }
     }
 
-    static func deliver(_ eventID: String, appPath: String) -> [String: Any] {
+    static func deliver(_ eventID: String) -> [String: Any] {
         let center = DistributedNotificationCenter.default()
         var response: [String: Any]?
         let observer = center.addObserver(forName: PetNotifications.acknowledgement,
@@ -38,23 +37,14 @@ struct ElainaNotify {
                let info = event.userInfo as? [String: Any] { response = info }
         }
         defer { center.removeObserver(observer) }
-        let deadline = Date().addingTimeInterval(5)
-        var nextPost = Date.distantPast
-        var launched = false
-        let launchAt = Date().addingTimeInterval(0.35)
+        // Only current subscribers can react. Reposting could reach a pet opened later.
+        let deadline = Date().addingTimeInterval(1)
+        center.postNotificationName(PetNotifications.completion, object: PetNotifications.object,
+            userInfo: ["eventID": eventID, "status": "completed"], deliverImmediately: true)
         while response == nil && Date() < deadline {
-            if Date() >= nextPost {
-                center.postNotificationName(PetNotifications.completion, object: PetNotifications.object,
-                    userInfo: ["eventID": eventID, "status": "completed"], deliverImmediately: true)
-                nextPost = Date().addingTimeInterval(0.25)
-            }
-            if !PetPreferences.isolated && !launched && Date() >= launchAt {
-                launched = true
-                _ = start(["/usr/bin/open", "-g", appPath])
-            }
-            RunLoop.current.run(until: Date().addingTimeInterval(0.04))
+            if !RunLoop.current.run(mode: .default, before: deadline) { break }
         }
-        return response ?? ["eventID": eventID, "result": "timeout"]
+        return response ?? ["eventID": eventID, "result": "unacknowledged"]
     }
 
     static func testControl(_ command: String) -> [String: Any] {
@@ -82,14 +72,11 @@ struct ElainaNotify {
     }
 
     static func main() {
-        let executable = URL(fileURLWithPath: CommandLine.arguments[0]).resolvingSymlinksInPath()
-        var configuration = BridgeConfiguration(originalNotify: [],
-            appPath: executable.deletingLastPathComponent().deletingLastPathComponent().deletingLastPathComponent().path)
+        var configuration = BridgeConfiguration(originalNotify: [])
         if let path = argument("--config") {
             do { configuration = try JSONDecoder().decode(BridgeConfiguration.self, from: Data(contentsOf: URL(fileURLWithPath: path))) }
             catch { fputs("Elaina: invalid bridge configuration\n", stderr); exit(1) }
         }
-        if let app = argument("--app") { configuration.appPath = app }
         var original: Process?
         let originalDeadline = Date().addingTimeInterval(6)
         let eventID: String?
@@ -99,7 +86,8 @@ struct ElainaNotify {
                let output = String(data: data, encoding: .utf8) { print(output) }
             exit(result["result"] as? String == "timeout" ? 2 : 0)
         }
-        if let raw = argument("--codex") {
+        let codexPayload = argument("--codex")
+        if let raw = codexPayload {
             // Forward the exact payload to the existing notifier, including events the pet ignores.
             if !configuration.originalNotify.isEmpty { original = start(configuration.originalNotify + [raw]) }
             let event = raw.data(using: .utf8).flatMap { try? JSONSerialization.jsonObject(with: $0) } as? [String: Any]
@@ -113,7 +101,7 @@ struct ElainaNotify {
             if preferences?.object(forKey: "completionNotifications") != nil && preferences?.bool(forKey: "completionNotifications") == false {
                 result = ["eventID": eventID, "result": "suppressed"]
             } else {
-                result = deliver(eventID, appPath: configuration.appPath)
+                result = deliver(eventID)
             }
         } else {
             result = ["result": "ignored"]
@@ -133,6 +121,6 @@ struct ElainaNotify {
         }
         if let data = try? JSONSerialization.data(withJSONObject: result, options: [.sortedKeys]),
            let output = String(data: data, encoding: .utf8) { print(output) }
-        if result["result"] as? String == "timeout" { exit(2) }
+        if codexPayload == nil && result["result"] as? String == "unacknowledged" { exit(2) }
     }
 }

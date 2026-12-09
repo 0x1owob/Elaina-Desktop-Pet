@@ -1,6 +1,6 @@
 # 伊蕾娜桌寵 · macOS
 
-目前版本 **2.2.2／build13**。使用 Swift 與 AppKit，包含 Apple Silicon／Intel 通用執行檔，最低部署目標為 macOS 12。
+目前版本 **2.2.4／build15**。使用 Swift 與 AppKit，包含 Apple Silicon／Intel 通用執行檔，最低部署目標為 macOS 12。
 
 ## 操作
 
@@ -47,7 +47,7 @@ bash build.sh
 
 此項整合為選用功能。`install_codex_notify.py` 可檢查、安裝或恢復本機 notify 設定，保留原有 callback，需 Python 3.11 或更新版本。請先執行 `python3 install_codex_notify.py preview` 檢查設定，再依需要執行 `install`。
 
-有效的本機 `agent-turn-complete` 事件可觸發無聲轉向或短暫不耐煩；不代表判定任務成功。未接入手機、ChatGPT 網頁、雲端任務或其他 App 的通知內容。
+伊蕾娜已開啟時，有效的本機 `agent-turn-complete` 事件可觸發無聲轉向或短暫不耐煩。從 ✦ 選單結束伊蕾娜後，她會保持關閉，直至你手動開啟。此整合僅接收本機 Codex 的回合完成事件。
 
 ## 相容性與限制
 

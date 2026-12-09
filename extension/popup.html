@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Elaina Desktop Pet</title><link rel="stylesheet" href="popup.css"><script src="core.js" defer></script><script src="popup.js" defer></script></head>
+<body>
+  <header><img src="icons/icon-128.png" width="56" height="56" alt="伊蕾娜"><div><h1>伊蕾娜的歇腳處</h1><p>讓旅途，暫時停在這一頁。</p></div></header>
+  <p id="status" role="status" aria-live="polite">正在查看目前的網頁…</p>
+  <button id="activate" class="primary">在此頁啟用</button>
+  <section aria-label="活動">
+    <label class="check"><input id="paused" type="checkbox"> 暫停活動</label>
+    <label class="check"><input id="hidden" type="checkbox"> 隱藏角色</label>
+  </section>
+  <section aria-label="外觀與飛行">
+    <label for="height">角色大小</label><select id="height"><option value="77">小型</option><option value="105">中型</option><option value="138">大型</option></select>
+    <label for="flightSpeed">飛行速度</label><select id="flightSpeed"><option value="slow">慢</option><option value="normal">一般</option><option value="fast">快</option></select>
+    <label for="bubbleOpacity">對話框背景 <output id="opacityValue">60%</output></label><input id="bubbleOpacity" type="range" min="20" max="100" step="1" value="60">
+  </section>
+  <section class="tests" aria-label="立即互動"><button id="bread">測試吃麵包</button><button id="thought">測試內心戲</button></section>
+  <footer>只在你啟用的網頁歇腳。開啟新頁面後，可再點一次啟用；設定儲存在本機。</footer>
+</body></html>
